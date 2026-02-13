@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Valentine 💘</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOCK (Password) -->
+  <div id="lock" class="lock">
+    <div class="lockCard">
+      <div class="lockBadge">🔒 Private</div>
+      <h2 class="lockTitle">Type the password to open ❤️</h2>
+      <p class="lockHint">Hint: مهرتي + 🫀</p>
+
+      <div class="lockRow">
+        <input id="lockInput" class="lockInput" type="password" placeholder="Password" autocomplete="off" />
+        <button id="lockBtn" class="btn btnPink" type="button">Open 💘</button>
+      </div>
+      <p id="lockErr" class="lockErr"></p>
+    </div>
+  </div>
+
+  <!-- Background -->
+  <div class="bg">
+    <div class="heartsLane" id="heartsLane"></div>
+    <div class="sparkles"></div>
+  </div>
+
+  <!-- App -->
+  <main class="wrap">
+    <!-- Screen 1: Question -->
+    <section id="screenQuestion" class="card screen active">
+      <div class="tinyHeart">❤️</div>
+      <h1 class="title">Will you be my Valentine?</h1>
+
+      <!-- Arabic text (replaces long English text) -->
+      <p class="subtitle rtl" id="arabicIntro"></p>
+
+      <div class="actions">
+        <button id="yesBtn" class="btn btnPink" type="button">Yes 💘</button>
+        <button id="noBtn" class="btn btnGhost" type="button">No 🙈</button>
+      </div>
+
+      <p id="noMsg" class="small muted"></p>
+    </section>
+
+    <!-- Screen 2: Gifts -->
+    <section id="screenGifts" class="card screen">
+      <div class="topRow">
+        <div class="miniChar" aria-hidden="true">❤️</div>
+        <div>
+          <h1 class="title">Yay, you said yes!</h1>
+
+          <!-- Arabic text after yes -->
+          <p class="subtitle rtl" id="arabicAfterYes"></p>
+        </div>
+      </div>
+
+      <div class="gifts">
+        <button class="gift" data-gift="1" type="button">
+          <span class="giftBox">Gift 1</span>
+        </button>
+        <button class="gift" data-gift="2" type="button">
+          <span class="giftBox">Gift 2</span>
+        </button>
+        <button class="gift" data-gift="3" type="button">
+          <span class="giftBox">Gift 3</span>
+        </button>
+      </div>
+
+      <div class="footerRow">
+        <button id="backBtn" class="btn btnGhost" type="button">Back</button>
+        <button id="celebrateBtn" class="btn btnPink" type="button">Celebrate 🎉</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Gift Modal -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modalCard" role="dialog" aria-modal="true">
+      <button id="modalClose" class="xBtn" type="button">✕</button>
+      <h2 class="modalTitle" id="modalTitle">Gift</h2>
+      <p class="modalText rtl" id="modalText"></p>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
